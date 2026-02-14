@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arixo Topup – updated packages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-color: #050a14;
+            --card-bg: #0f172a;
+            --primary: #00f0ff; /* Neon Cyan */
+            --secondary: #0077b6;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-pink: #d946ef;
+            --bkash: #E2136E;
+            --nagad: #ED1C24;
+            --nav-height: 65px;
+            --header-height: 60px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Container Simulation */
+        #app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-color);
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            padding-bottom: var(--nav-height);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        .app-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+            text-shadow: 0 0 5px var(--primary);
+        }
+
+        .balance-box {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        /* --- NAVIGATION --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            height: var(--nav-height);
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-item img {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            object-fit: contain;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item:active {
+            transform: scale(0.9);
+        }
+
+        /* --- SECTIONS --- */
+        .page-section {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME COMPONENTS --- */
+        .notice-board {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid red;
+            color: #ff4d4d;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .notice-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-150%); }
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--primary);
+            margin: 15px 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 3px solid var(--accent-pink);
+            padding-left: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .service-card:active {
+            transform: scale(0.95);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .service-name {
+            font-size: 0.75rem;
+            padding: 5px;
+            color: var(--text-main);
+        }
+
+        /* --- PACKAGE SELECTION --- */
+        .pkg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .pkg-item {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pkg-item.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .pkg-item:active {
+            transform: scale(0.95);
+        }
+        
+        /* --- ADD MONEY CHIPS --- */
+        .amount-chip {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 10px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .amount-chip:hover { border-color: var(--primary); }
+
+        /* --- FORMS --- */
+        input[type="text"], input[type="number"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            color: white;
+            margin-top: 10px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn-primary { background: linear-gradient(to right, var(--secondary), var(--primary)); }
+        .btn-bkash { background: var(--bkash); }
+        .btn-nagad { background: var(--nagad); }
+        .btn-danger { background: #ef4444; }
+
+        /* --- AUTH & PROFILE --- */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 80vh;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: #1e293b;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-label { font-size: 0.7rem; color: var(--text-muted); }
+        .stat-val { font-size: 1rem; font-weight: bold; color: var(--primary); }
+
+        .menu-list {
+            list-style: none;
+        }
+        .menu-list li {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        /* --- CUSTOMER SUPPORT FAB --- */
+        .fab-support {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--accent-pink);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.5);
+            z-index: 999;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        
+        .social-popup {
+            display: none;
+            position: fixed;
+            bottom: 140px;
+            right: 20px;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+        .social-popup.show { display: flex; }
+        
+        .social-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            padding-bottom: 20px;
+        }
+        .social-icons a { margin: 0 5px; color: var(--text-main); font-size: 1.2rem; }
+
+        /* --- BACK BUTTON --- */
+        .back-btn {
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-main);
+            margin-right: 15px;
+            display: none;
+        }
+
+        /* Loading Overlay */
+        #loading-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header class="header">
+        <div class="header-left">
+            <i class="fas fa-arrow-left back-btn" onclick="goBack()"></i>
+            <img src="https://i.postimg.cc/bJvNfXTc/image.jpg" alt="Logo" class="logo-img">
+            <span class="app-name">Arixo Topup</span>
+        </div>
+        <div class="balance-box">
+            <i class="fas fa-wallet"></i> <span id="header-balance">0.00</span> ৳
+        </div>
+    </header>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p style="margin-top: 10px;">Processing...</p>
+    </div>
+
+    <section id="home" class="page-section active">
+        <div class="notice-board">
+            <div class="notice-content">
+                [এখন টপ-আপ AI দিয়ে (২৪ ঘণ্টা) মাত্র ২০ সেকেন্ডর ভিতরে অর্ডার দেয়া হয়   || বিঃদ্রঃ মা বাবা বা ফ্যামিলির কারো ফোন থেকে টাকা চুরি করে কেউ টপআপ করবেন না! || ]
+            </div>
+        </div>
+
+        <div style="width: 100%; height: 150px; background: #1e293b; border-radius: 10px; margin-bottom: 20px; overflow: hidden; position: relative;">
+             <img src="https://i.postimg.cc/hhWdgj6z/images-(23).jpg" style="width: 100%; height: 100%; object-fit: cover;">
+             <div style="position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.5); color: white; padding: 2px 5px; font-size: 0.7rem;">Special Offer</div>
+        </div>
+
+        <h3 class="section-title">Top Up</h3>
+        <div class="grid-container">
+            <div class="service-card" onclick="openPackage('uid')">
+                <img src="https://i.postimg.cc/15wWFN9J/images-(21).jpg" alt="UID">
+                <div class="service-name">UID Topup</div>
+            </div>
+            <div class="service-card" onclick="openPackage('weekly')">
+                <img src="https://i.postimg.cc/CKLJ9Pb2/Freefire-Wekkly-monthly-membership.jpg" alt="Weekly">
+                <div class="service-name">Weekly & Monthly</div>
+            </div>
+            <div class="service-card" onclick="openPackage('levelup')">
+                <img src="https://i.postimg.cc/4Ng6r2gv/images-(19).jpg" alt="Level Up">
+                <div class="service-name">Level Up Pass</div>
+            </div>
+            <div class="service-card" onclick="openPackage('weeklylite')">
+                <img src="https://i.postimg.cc/15wWFN9J/images-(21).jpg" alt="Lite">
+                <div class="service-name">Weekly Lite</div>
+            </div>
+            <div class="service-card" onclick="openPackage('evo')">
+                <img src="https://i.postimg.cc/xT6Xt6jW/Freefire-Evo-access.jpg" alt="Evo">
+                <div class="service-name">Evo Access</div>
+            </div>
+        </div>
+
+        <h3 class="section-title">Subscriptions</h3>
+        <div class="grid-container">
+            <div class="service-card"><img src="https://i.postimg.cc/4N23znB6/images-(24).jpg"><div class="service-name">Canva Pro</div></div>
+            <div class="service-card"><img src="https://i.postimg.cc/FKH5Gxz5/IMG-20260131-013605.jpg"><div class="service-name">Crunchyroll</div></div>
+            <div class="service-card"><img src="https://i.postimg.cc/XNCM2qjV/images-(26).jpg"><div class="service-name">Apple TV</div></div>
+            <div class="service-card"><img src="https://i.postimg.cc/pLPgXBDR/images-(27).jpg"><div class="service-name">ChatGPT Plus</div></div>
+            <div class="service-card"><img src="https://i.postimg.cc/d0xX6Pgn/images-(28).jpg"><div class="service-name">Netflix</div></div>
+            <div class="service-card"><img src="https://i.postimg.cc/gjvTGwjH/images-(29).jpg"><div class="service-name">YouTube Premium</div></div>
+        </div>
+
+        <div class="footer">
+            <p>Stay Connected</p>
+            <p>"যে কোনো সমস্যায় পড়লে telegram এ যোগাযোগ করুন"</p>
+            <div class="social-icons" style="margin: 10px 0;">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+            <p>© copyright 2026. All rights Reserved</p>
+            <p>Developed by Fixor</p>
+        </div>
+    </section>
+
+    <section id="product-details" class="page-section">
+        <h3 class="section-title" id="pkg-title">Select Recharge</h3>
+        <div id="package-list" class="pkg-grid"></div>
+
+        <div style="margin-top: 20px;">
+            <label>Player UID</label>
+            <input type="text" id="player-uid" placeholder="Enter 10 digit UID" maxlength="10">
+            <small id="uid-error" style="color: red; display: none;">Please enter a valid 10-digit UID</small>
+            
+            <div style="text-align: right; margin: 5px 0;">
+                <a href="https://youtube.com/@ravex-v?si=TBtO7lnn1SCZHCpF" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 0.8rem;">ডায়মন্ড কিভাবে টপ আপ করবেন >></a>
+            </div>
+        </div>
+
+        <h3 class="section-title">Select Payment Option</h3>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <div id="opt-wallet" class="pkg-item" style="flex: 1; padding: 10px;" onclick="selectPaymentMode('wallet')">
+                <img src="https://i.postimg.cc/9MPkhRrd/IMG-20260120-211825.png" style="width: 30px;"><br>
+                Wallet<br><small id="wallet-balance-display">Bal: 0.00</small>
+            </div>
+            <div id="opt-direct" class="pkg-item" style="flex: 1; padding: 10px;" onclick="selectPaymentMode('direct')">
+                <img src="https://i.postimg.cc/59C0wfDH/images-(7).png" style="width: 30px;"><br>
+                Direct Pay
+            </div>
+        </div>
+
+        <div class="stat-box">
+            <p>You need to pay: <span id="total-price" style="color: var(--primary);">0.00</span> BDT</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="processOrder()">BUY NOW</button>
+    </section>
+
+    <section id="add-money-page" class="page-section">
+        <h3 class="section-title">Add Balance to Wallet</h3>
+        
+        <div class="stat-box" style="margin-bottom: 20px;">
+            <p style="color: var(--text-muted); font-size: 0.8rem;">Current Balance</p>
+            <h2 id="add-money-balance">0.00 ৳</h2>
+        </div>
+
+        <label>Enter Amount</label>
+        <input type="number" id="add-money-amount" placeholder="Minimum 10 BDT">
+        
+        <div class="grid-container" style="grid-template-columns: repeat(4, 1fr); margin-top: 10px;">
+            <div class="amount-chip" onclick="setAmount(50)">50</div>
+            <div class="amount-chip" onclick="setAmount(100)">100</div>
+            <div class="amount-chip" onclick="setAmount(500)">500</div>
+            <div class="amount-chip" onclick="setAmount(1000)">1k</div>
+        </div>
+
+        <h3 class="section-title" style="margin-top: 30px;">Select Payment Method</h3>
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+            <div onclick="initiateAddMoney('bkash')" style="cursor: pointer; text-align: center;">
+                <img src="https://i.postimg.cc/gJ6h7Q20/images-(8).png" style="width: 80px; border-radius: 10px;">
+                <p style="margin-top: 5px;">Bkash</p>
+            </div>
+            <div onclick="initiateAddMoney('nagad')" style="cursor: pointer; text-align: center;">
+                <img src="https://i.postimg.cc/cCRnx33p/images-(9).png" style="width: 80px; border-radius: 10px;">
+                <p style="margin-top: 5px;">Nagad</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment-methods" class="page-section">
+        <h3 class="section-title">Select Payment Method</h3>
+        <div style="text-align: center; margin-bottom: 20px;">
+             <h3>Pay <span id="pay-amount">0.00</span> BDT</h3>
+        </div>
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <div onclick="showPaymentGateway('bkash')" style="cursor: pointer;">
+                <img src="https://i.postimg.cc/gJ6h7Q20/images-(8).png" style="width: 100px; border-radius: 10px;">
+            </div>
+            <div onclick="showPaymentGateway('nagad')" style="cursor: pointer;">
+                <img src="https://i.postimg.cc/cCRnx33p/images-(9).png" style="width: 100px; border-radius: 10px;">
+            </div>
+        </div>
+    </section>
+
+    <section id="gateway-page" class="page-section">
+        <div id="gateway-header" style="text-align: center; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <h2 id="gateway-name">Payment</h2>
+            <img id="gateway-logo" src="" style="width: 60px; margin: 10px;">
+        </div>
+
+        <div style="background: #1e293b; padding: 15px; border-radius: 10px;">
+            <p>Send Money To:</p>
+            <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 5px; display: flex; justify-content: space-between;">
+                <span id="gateway-number">01616900692</span>
+                <i class="fas fa-copy" onclick="navigator.clipboard.writeText('01616900692'); alert('Copied!')"></i>
+            </div>
+            <p style="margin-top: 10px;">Amount: <span id="gateway-amount">0.00</span> BDT</p>
+            
+            <div style="margin-top: 15px; font-size: 0.8rem; color: #aaa;">
+                1. Dial *247# or *167# or use App.<br>
+                2. Select "Send Money".<br>
+                3. Enter Amount & Reference.<br>
+                4. Enter PIN.<br>
+                5. Copy Transaction ID.
+            </div>
+
+            <label style="margin-top: 20px; display: block;">Transaction ID</label>
+            <input type="text" id="trx-id" placeholder="e.g. 8HJS72..." style="text-transform: uppercase;">
+            
+            <button class="btn btn-primary" onclick="verifyPayment()">VERIFY</button>
+        </div>
+    </section>
+
+    <section id="my-orders" class="page-section">
+        <h3 class="section-title">Order History</h3>
+        <div id="order-list-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </section>
+
+    <section id="my-codes" class="page-section">
+        <h3 class="section-title">Refer & Earn</h3>
+        <div style="text-align: center; background: #1e293b; padding: 20px; border-radius: 10px;">
+            <p>Your Referral Code</p>
+            <h2 id="ref-code-display" style="color: var(--primary); letter-spacing: 2px; margin: 10px 0;">LOADING</h2>
+            <button class="btn btn-secondary" style="width: auto; padding: 5px 20px;" onclick="copyRef()">Copy</button>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Users</div>
+                    <div class="stat-val"><span id="ref-count">0</span>/20</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Earnings</div>
+                    <div class="stat-val"><span id="ref-earn">0.00</span> ৳</div>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: #aaa;">Earn 2 TK for every confirmed first order by a referred user (Max 20).</p>
+        </div>
+    </section>
+
+    <section id="account" class="page-section">
+        <div id="auth-view" class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary);">Login</h2>
+            <input type="email" id="login-email" placeholder="Email">
+            <input type="password" id="login-pass" placeholder="Password">
+            <button class="btn btn-primary" onclick="handleLogin()">Sign In</button>
+            <button class="btn" style="background: none; border: 1px solid var(--primary);" onclick="toggleAuthMode('signup')">Create Account</button>
+        </div>
+
+        <div id="signup-view" class="auth-container" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--accent-pink);">Sign Up</h2>
+            <input type="text" id="signup-name" placeholder="Full Name">
+            <input type="email" id="signup-email" placeholder="Email">
+            <input type="password" id="signup-pass" placeholder="Password">
+            <button class="btn btn-primary" onclick="handleSignup()">Sign Up</button>
+            <button class="btn" style="background: none; border: 1px solid var(--accent-pink);" onclick="toggleAuthMode('login')">Back to Login</button>
+        </div>
+
+        <div id="profile-view" style="display: none;">
+            <div class="profile-header">
+                <img src="https://i.postimg.cc/qqdBFtzz/images-(32).jpg" class="profile-pic">
+                <h2 id="user-name">User Name</h2>
+                <div class="balance-box" style="display: inline-block; margin-top: 10px;">
+                    Balance: <span id="profile-balance">0.00</span> BDT
+                </div>
+            </div>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Total Spent</div>
+                    <div class="stat-val"><span id="total-spent">0.00</span> ৳</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-val"><span id="total-orders">0</span></div>
+                </div>
+            </div>
+
+            <ul class="menu-list">
+                <li><span>Privacy Policy</span> <i class="fas fa-chevron-right"></i></li>
+                <li><span>Terms & Conditions</span> <i class="fas fa-chevron-right"></i></li>
+                <li><span>Support Pin: <span id="support-pin">...</span></span> <i class="fas fa-copy"></i></li>
+                <li onclick="handleLogout()" style="color: #ef4444;"><span>Sign Out</span> <i class="fas fa-sign-out-alt"></i></li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="fab-support" onclick="toggleSupport()">
+        <i class="fas fa-headset" style="color: white; font-size: 1.5rem;"></i>
+    </div>
+    <div id="support-menu" class="social-popup">
+        <a href="#" class="social-btn" style="background: #0088cc;">Telegram</a>
+        <a href="#" class="social-btn" style="background: #25D366;">WhatsApp</a>
+        <a href="#" class="social-btn" style="background: #1877F2;">Facebook</a>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="navTo('home', this)">
+            <img src="https://i.postimg.cc/CxCRHg4q/20260210-224425.png"> Home
+        </div>
+        <div class="nav-item" onclick="navTo('add-money-page', this)">
+            <img src="https://i.postimg.cc/LhKsLCYt/20260210-224512.png"> Add Money
+        </div>
+        <div class="nav-item" onclick="navTo('my-orders', this)">
+            <img src="https://i.postimg.cc/jdPH9BXN/20260210-224546.png"> My Orders
+        </div>
+        <div class="nav-item" onclick="navTo('my-codes', this)">
+            <img src="https://i.postimg.cc/K85ncLCG/20260210-224809.png"> My Codes
+        </div>
+        <div class="nav-item" onclick="navTo('account', this)">
+            <img src="https://i.postimg.cc/YSnYY7p3/20260210-224625.png"> Account
+        </div>
+    </nav>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getDatabase, ref, set, push, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    // --- CONFIGURATION ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyAJX5OZbsL5ofNsvjn-0kbn3UV0Z_gv3bw",
+        authDomain: "arixo-topup.firebaseapp.com",
+        databaseURL: "https://arixo-topup-default-rtdb.firebaseio.com",
+        projectId: "arixo-topup",
+        storageBucket: "arixo-topup.firebasestorage.app",
+        messagingSenderId: "206945049886",
+        appId: "1:206945049886:web:459895133b62214f173d0f",
+        measurementId: "G-6QZGCN1MKT"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // --- STATE MANAGEMENT ---
+    let currentUser = null;
+    let userData = null;
+    let currentSelection = {
+        category: null,
+        item: null, // If null, means we are adding money
+        price: 0,
+        name: ""
+    };
+    let paymentMode = 'wallet'; 
+
+    // --- UPDATED PACKAGES (EXACT REPLACEMENT) ---
+    const packages = {
+        uid: [
+            {name: "Weekly - 160 TK", price: 160},        // added in list per image1 order
+            {name: "Monthly - 799 TK", price: 799},
+            {name: "25 Diamond - 25 TK", price: 25},
+            {name: "50 Diamond - 45 TK", price: 45},
+            {name: "75 Diamond - 65 TK", price: 65},
+            {name: "115 Diamond - 85 TK", price: 85},
+            {name: "240 Diamond - 164 TK", price: 164},
+            {name: "165 Diamond - 122 TK", price: 122},
+            {name: "355 Diamond - 244 TK", price: 244},
+            {name: "480 Diamond - 322 TK", price: 322},
+            {name: "610 Diamond - 410 TK", price: 410},
+            {name: "505 Diamond - 350 TK", price: 350},
+            {name: "850 Diamond - 570 TK", price: 570},
+            {name: "1240 Diamond - 815 TK", price: 815},
+            {name: "1090 Diamond - 730 TK", price: 730},
+            {name: "1595 Diamond - 1045 TK", price: 1045},
+            {name: "2090 Diamond - 1355 TK", price: 1355},
+            {name: "2530 Diamond - 1640 TK", price: 1640},
+            {name: "5060 Diamond - 3260 TK", price: 3260},
+            {name: "10120 Diamond - 6500 TK", price: 6500},
+            {name: "20240 Diamond - 12940 TK", price: 12940}
+        ],
+        weekly: [
+            {name: "Weekly: 160 TK", price: 160},
+            {name: "Monthly: 780 TK", price: 780},
+            {name: "2X Weekly: 320 TK", price: 320},
+            {name: "3X Weekly: 475 TK", price: 475},
+            {name: "4X Weekly: 623 TK", price: 623},
+            {name: "2X Monthly: 1550 TK", price: 1550},
+            {name: "1Weekly + 1Monthly: 950 TK", price: 950},
+            {name: "4Weekly + 1Monthly: 1395 TK", price: 1395},
+            {name: "5x Monthly: 4000 TK", price: 4000}
+        ],
+        levelup: [
+            {name: "Level up pass Lv.6 - 40 tk", price: 40},
+            {name: "Level up pass Lv.10 - 70 TK", price: 70},
+            {name: "Level up pass Lv.15 - 70 TK", price: 70},
+            {name: "Level up pass Lv.20 - 70 TK", price: 70},
+            {name: "Level up pass Lv.25 - 70 TK", price: 70},
+            {name: "Level up pass Lv.30 - 100 TK", price: 100},
+            {name: "Level up pass full package - 405 TK", price: 405}
+        ],
+        weeklylite: [
+            {name: "Weekly light - 55 TK", price: 55},
+            {name: "2x weekly light - 105 TK", price: 105},
+            {name: "4x weekly light - 204 TK", price: 204},
+            {name: "5x weekly light - 255 TK", price: 255},
+            {name: "10x weekly light - 500 TK", price: 500},
+            {name: "20x weekly 1000 TK", price: 1000}
+        ],
+        evo: [
+            {name: "3 days evo access - 85 TK", price: 85},
+            {name: "7 days evo access - 130 TK", price: 130},
+            {name: "14 days evo access - 250 TK", price: 250},
+            {name: "30 days evo access - 370 TK", price: 370},
+            {name: "60 days evo access - 719 TK", price: 719},
+            {name: "90 days evo access - 1019 TK", price: 1019}
+        ]
+    };
+
+    // --- AUTH FUNCTIONS ---
+    window.handleLogin = () => {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-pass').value;
+        signInWithEmailAndPassword(auth, email, pass).catch(err => alert(err.message));
+    };
+
+    window.handleSignup = () => {
+        const email = document.getElementById('signup-email').value;
+        const pass = document.getElementById('signup-pass').value;
+        const name = document.getElementById('signup-name').value;
+        
+        createUserWithEmailAndPassword(auth, email, pass)
+        .then((cred) => {
+            const refCode = Math.floor(1000000000 + Math.random() * 9000000000); 
+            set(ref(db, 'users/' + cred.user.uid), {
+                name: name,
+                email: email,
+                balance: 0,
+                refCode: refCode,
+                referredBy: null,
+                totalSpent: 0
+            });
+        })
+        .catch(err => alert(err.message));
+    };
+
+    window.handleLogout = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+            document.getElementById('auth-view').style.display = 'none';
+            document.getElementById('signup-view').style.display = 'none';
+            document.getElementById('profile-view').style.display = 'block';
+            
+            const userRef = ref(db, 'users/' + user.uid);
+            onValue(userRef, (snapshot) => {
+                userData = snapshot.val();
+                if(userData) {
+                    updateUI(userData);
+                }
+            });
+            loadOrders();
+        } else {
+            document.getElementById('auth-view').style.display = 'flex';
+            document.getElementById('profile-view').style.display = 'none';
+            resetUI();
+        }
+    });
+
+    function updateUI(data) {
+        document.getElementById('user-name').innerText = data.name;
+        document.getElementById('header-balance').innerText = data.balance.toFixed(2);
+        document.getElementById('profile-balance').innerText = data.balance.toFixed(2);
+        document.getElementById('add-money-balance').innerText = data.balance.toFixed(2) + " ৳";
+        document.getElementById('wallet-balance-display').innerText = `Bal: ${data.balance.toFixed(2)}`;
+        document.getElementById('total-spent').innerText = data.totalSpent || 0;
+        document.getElementById('support-pin').innerText = data.refCode;
+        document.getElementById('ref-code-display').innerText = data.refCode;
+        
+        if(data.referrals) {
+            const count = Object.keys(data.referrals).length;
+            document.getElementById('ref-count').innerText = count;
+            document.getElementById('ref-earn').innerText = (count * 2).toFixed(2);
+        }
+    }
+
+    function resetUI() {
+        document.getElementById('header-balance').innerText = "0.00";
+    }
+
+    // --- NAVIGATION ---
+    window.navTo = (sectionId, el) => {
+        // Auth check for protected routes
+        if(!currentUser && (sectionId === 'add-money-page' || sectionId === 'my-orders')) {
+            alert("Please Login First");
+            navTo('account');
+            return;
+        }
+
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        if(el) el.classList.add('active');
+
+        window.scrollTo(0,0);
+        
+        if(sectionId !== 'home') {
+            document.querySelector('.back-btn').style.display = 'block';
+        } else {
+            document.querySelector('.back-btn').style.display = 'none';
+        }
+    };
+
+    window.goBack = () => {
+        const active = document.querySelector('.page-section.active').id;
+        if(active === 'gateway-page') {
+            if (!currentSelection.item) {
+                navTo('add-money-page');
+            } else {
+                document.getElementById('payment-methods').classList.add('active');
+                document.getElementById('gateway-page').classList.remove('active');
+            }
+        } else if (active === 'payment-methods') {
+            document.getElementById('product-details').classList.add('active');
+            document.getElementById('payment-methods').classList.remove('active');
+        } else if (active === 'product-details' || active === 'add-money-page' || active === 'my-orders' || active === 'my-codes' || active === 'account') {
+            navTo('home', document.querySelector('.nav-item')); 
+        }
+    };
+
+    // --- PRODUCT LOGIC ---
+    window.openPackage = (category) => {
+        currentSelection.category = category;
+        const list = packages[category] || [];
+        const container = document.getElementById('package-list');
+        container.innerHTML = "";
+        
+        list.forEach((pkg, index) => {
+            const div = document.createElement('div');
+            div.className = 'pkg-item';
+            div.innerHTML = `<div style="font-weight:bold">${pkg.name}</div><div style="color:var(--primary)">${pkg.price} TK</div>`;
+            div.onclick = () => selectPackage(pkg.name, pkg.price, div);
+            container.appendChild(div);
+        });
+        
+        navTo('product-details');
+    };
+
+    function selectPackage(name, price, element) {
+        currentSelection.item = name;
+        currentSelection.price = price;
+        document.getElementById('total-price').innerText = price;
+        
+        document.querySelectorAll('.pkg-item').forEach(e => e.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    window.selectPaymentMode = (mode) => {
+        paymentMode = mode;
+        document.getElementById('opt-wallet').classList.remove('selected');
+        document.getElementById('opt-direct').classList.remove('selected');
+        document.getElementById(`opt-${mode}`).classList.add('selected');
+    };
+
+    window.processOrder = () => {
+        if(!currentUser) { alert("Please login first"); navTo('account'); return; }
+        if(!currentSelection.item) { alert("Select a package"); return; }
+        
+        const uid = document.getElementById('player-uid').value;
+        if(uid.length < 5) { 
+            document.getElementById('uid-error').style.display = 'block';
+            return;
+        } else {
+             document.getElementById('uid-error').style.display = 'none';
+        }
+
+        if(paymentMode === 'wallet') {
+            if(userData.balance >= currentSelection.price) {
+                const newBal = userData.balance - currentSelection.price;
+                const orderData = {
+                    uid: uid,
+                    item: currentSelection.item,
+                    price: currentSelection.price,
+                    date: new Date().toLocaleString(),
+                    status: 'pending',
+                    userId: currentUser.uid
+                };
+                
+                update(ref(db, 'users/' + currentUser.uid), {balance: newBal});
+                push(ref(db, 'orders'), orderData);
+                
+                alert("Order Placed Successfully!");
+                navTo('my-orders');
+            } else {
+                alert("Insufficient Balance. Please Add Money.");
+                navTo('add-money-page'); 
+            }
+        } else {
+            document.getElementById('pay-amount').innerText = currentSelection.price;
+            navTo('payment-methods');
+        }
+    };
+
+    // --- ADD MONEY LOGIC ---
+    window.setAmount = (amt) => {
+        document.getElementById('add-money-amount').value = amt;
+    }
+
+    window.initiateAddMoney = (method) => {
+        const amt = document.getElementById('add-money-amount').value;
+        if(!amt || amt < 10) { alert("Minimum 10 TK"); return; }
+        
+        currentSelection.item = null;
+        currentSelection.price = parseFloat(amt);
+        
+        showPaymentGateway(method);
+    };
+
+    window.showPaymentGateway = (method) => {
+        navTo('gateway-page');
+        const header = document.getElementById('gateway-header');
+        const name = document.getElementById('gateway-name');
+        const amt = document.getElementById('gateway-amount');
+        
+        amt.innerText = currentSelection.price;
+        
+        if(method === 'bkash') {
+            header.style.background = '#E2136E';
+            name.innerText = "Bkash Payment";
+        } else {
+            header.style.background = '#ED1C24';
+            name.innerText = "Nagad Payment";
+        }
+    };
+
+    window.verifyPayment = () => {
+        const trx = document.getElementById('trx-id').value;
+        if(trx.length < 5) { alert("Enter Valid TrxID"); return; }
+        
+        document.getElementById('loading-overlay').style.display = 'flex';
+        
+        setTimeout(() => {
+            document.getElementById('loading-overlay').style.display = 'none';
+            
+            const isOrder = currentSelection.item !== null;
+            
+            const reqData = {
+                userId: currentUser.uid,
+                amount: currentSelection.price,
+                trxId: trx,
+                status: 'pending', 
+                date: new Date().toLocaleString(),
+                type: isOrder ? 'direct_order' : 'add_money',
+                productDetails: isOrder ? {item: currentSelection.item, uid: document.getElementById('player-uid').value} : null
+            };
+            
+            push(ref(db, 'transactions'), reqData);
+            
+            if(isOrder) {
+                 push(ref(db, 'orders'), {
+                    uid: reqData.productDetails.uid,
+                    item: reqData.productDetails.item,
+                    price: reqData.amount,
+                    date: reqData.date,
+                    status: 'pending (verifying payment)',
+                    userId: currentUser.uid
+                });
+                alert("Payment Submitted! Order is Pending Verification.");
+                navTo('my-orders');
+            } else {
+                alert("Add Money Request Submitted! Balance will update after Admin Approval.");
+                navTo('account');
+            }
+            
+            document.getElementById('trx-id').value = "";
+            
+        }, 2000);
+    };
+
+    // --- HISTORY ---
+    function loadOrders() {
+        const ordersRef = ref(db, 'orders');
+        onValue(ordersRef, (snapshot) => {
+            const container = document.getElementById('order-list-container');
+            container.innerHTML = "";
+            const data = snapshot.val();
+            
+            if(data) {
+                const list = Object.values(data).filter(o => o.userId === currentUser.uid).reverse();
+                
+                list.forEach(o => {
+                    const statusColor = o.status === 'completed' ? 'green' : (o.status === 'pending' ? 'orange' : 'red');
+                    
+                    const card = document.createElement('div');
+                    card.style.background = "#1e293b";
+                    card.style.padding = "10px";
+                    card.style.borderRadius = "8px";
+                    card.style.borderLeft = `4px solid ${statusColor}`;
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between;">
+                            <strong>${o.item}</strong>
+                            <span style="color:${statusColor}">${o.status.toUpperCase()}</span>
+                        </div>
+                        <div style="font-size:0.8rem; color:#aaa; margin-top:5px;">
+                            UID: ${o.uid}<br>
+                            Date: ${o.date}<br>
+                            Price: ${o.price} ৳
+                        </div>
+                        ${o.status === 'reject' ? `<div style="color:red; font-size:0.7rem; margin-top:5px;">Reason: ${o.note || 'Contact Support'}</div>` : ''}
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                container.innerHTML = "<p style='text-align:center; color:#555;'>No orders yet.</p>";
+            }
+        });
+    }
+
+    // --- UTIL ---
+    window.toggleAuthMode = (mode) => {
+        if(mode === 'signup') {
+            document.getElementById('auth-view').style.display = 'none';
+            document.getElementById('signup-view').style.display = 'flex';
+        } else {
+            document.getElementById('signup-view').style.display = 'none';
+            document.getElementById('auth-view').style.display = 'flex';
+        }
+    };
+
+    window.toggleSupport = () => {
+        const menu = document.getElementById('support-menu');
+        menu.classList.toggle('show');
+    };
+    
+    window.copyRef = () => {
+        const code = document.getElementById('ref-code-display').innerText;
+        navigator.clipboard.writeText(code);
+        alert("Referral Code Copied!");
+    };
+
+</script>
+
+</body>
+</html>
